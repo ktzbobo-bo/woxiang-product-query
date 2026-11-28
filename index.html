@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>沃享｜产品与服务方案查询（客户版）</title>
+<style>
+  :root {
+    --brand-dark: #0A1D36;
+    --brand-primary: #2367B1;
+    --brand-teal: #159C93;
+    --brand-amber: #D97706;
+    --bg-page: #F5F8FB;
+    --bg-card: #FFFFFF;
+    --text-main: #1E293B;
+    --text-muted: #64748B;
+    --border-color: #E2E8F0;
+    --danger-bg: #FEF2F2;
+    --danger-text: #991B1B;
+    --danger-border: #FECACA;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.65;
+    padding-bottom: 64px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--brand-dark) 0%, #153E75 58%, var(--brand-primary) 100%);
+    color: #FFFFFF;
+    padding: 36px 24px 48px;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .brand-name {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+  }
+
+  .doc-badge {
+    background: rgba(21, 156, 147, 0.28);
+    border: 1px solid rgba(94, 234, 212, 0.45);
+    color: #CCFBF1;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .hero-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+    color: #FDE68A;
+    font-weight: 600;
+  }
+
+  /* 查询控制台 */
+  .hero-recommend {
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: rgba(217, 119, 6, 0.24);
+    border: 1px solid rgba(251, 191, 36, 0.75);
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-size: 14.5px;
+    color: #FFF7ED;
+    line-height: 1.5;
+    box-shadow: 0 5px 18px rgba(217, 119, 6, 0.2);
+  }
+  .hero-rec-tag {
+    background: #F59E0B;
+    color: #3B1D00;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 5px;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+  }
+  .hero-recommend strong { color: #FDE68A; font-weight: 800; }
+  .hero-rec-price { font-size: 21px; font-weight: 900; color: #FDE68A; letter-spacing: 0.4px; }
+
+  /* 5,980 核心基础产品重点突出 */
+  .prod-card.featured {
+    border: 3px solid var(--brand-amber);
+    box-shadow: 0 12px 32px rgba(217, 119, 6, 0.24);
+    background: linear-gradient(180deg, #FFF7E6 0%, #FFFFFF 42%);
+    position: relative;
+    padding-top: 30px;
+    overflow: hidden;
+  }
+  .prod-card.featured::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #B45309, #F59E0B, #B45309);
+  }
+  .prod-card.featured:hover {
+    box-shadow: 0 16px 40px rgba(217, 119, 6, 0.3);
+    border-color: #B45309;
+  }
+  .featured-tag {
+    background: linear-gradient(90deg, #B45309, #D97706, #F59E0B);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 900;
+    padding: 6px 14px;
+    border-radius: 7px;
+    margin-bottom: 12px;
+    display: inline-block;
+    letter-spacing: 0.4px;
+    box-shadow: 0 3px 10px rgba(217, 119, 6, 0.3);
+  }
+  .prod-card.featured .tier-badge { background: #FDE68A; color: #92400E; }
+  .prod-card.featured .card-price { font-size: 30px; color: #B45309; }
+  .prod-card.featured .card-price small { color: #92400E; font-weight: 700; }
+  .prod-card.featured .card-goal { background: #FFFBEB; border-left-color: var(--brand-amber); }
+  .prod-card.featured .detail-btn {
+    background: var(--brand-amber);
+    border-color: var(--brand-amber);
+    color: #FFFFFF;
+  }
+  .prod-card.featured .detail-btn:hover { background: #B45309; border-color: #B45309; }
+
+.query-panel {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-top: -28px;
+    box-shadow: 0 10px 30px rgba(10, 29, 54, 0.08);
+    border: 1px solid var(--border-color);
+  }
+
+  .search-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .search-input-wrap {
+    flex: 1;
+    min-width: 260px;
+    position: relative;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 12px 42px 12px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 15px;
+    color: var(--text-main);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .search-input:focus {
+    border-color: var(--brand-primary);
+  }
+
+  .clear-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #E2E8F0;
+    border: none;
+    color: #475569;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 13px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .view-switch {
+    display: flex;
+    background: #F1F5F9;
+    padding: 4px;
+    border-radius: 10px;
+    gap: 4px;
+  }
+
+  .view-btn {
+    border: none;
+    background: transparent;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .view-btn.active {
+    background: var(--bg-card);
+    color: var(--brand-primary);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  }
+
+  .filter-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .filter-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+
+  .chip {
+    border: 1px solid var(--border-color);
+    background: #F8FAFC;
+    color: #334155;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .chip:hover {
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+  }
+
+  .chip.active {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #FFFFFF;
+  }
+
+  .chip.need-chip.active {
+    background: var(--brand-teal);
+    border-color: var(--brand-teal);
+    color: #FFFFFF;
+  }
+
+  .chip.core-chip {
+    border-color: #F59E0B;
+    background: #FFFBEB;
+    color: #92400E;
+    font-weight: 800;
+  }
+  .chip.core-chip:hover { border-color: #D97706; color: #B45309; }
+  .chip.core-chip.active {
+    background: linear-gradient(90deg, #D97706, #F59E0B);
+    border-color: #D97706;
+    color: #FFFFFF;
+  }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-color);
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+
+  .status-bar strong {
+    color: var(--brand-primary);
+  }
+
+  .reset-link {
+    color: var(--brand-primary);
+    background: none;
+    border: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  /* 卡片视图 */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+  }
+
+  .prod-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 16px rgba(10, 29, 54, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .prod-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(10, 29, 54, 0.08);
+    border-color: var(--brand-primary);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .tier-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: #DBEAFE;
+    color: #1E40AF;
+  }
+
+  .tier-badge.teal {
+    background: #CCFBF1;
+    color: #0F766E;
+  }
+
+  .card-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--brand-amber);
+    text-align: right;
+    line-height: 1.2;
+  }
+
+  .card-price small {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--brand-dark);
+    margin-bottom: 4px;
+  }
+
+  .card-sub {
+    font-size: 13px;
+    color: var(--brand-teal);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .card-goal {
+    background: #F8FAFC;
+    border-left: 3px solid var(--brand-primary);
+    padding: 8px 12px;
+    font-size: 13.5px;
+    color: #334155;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 14px;
+  }
+
+  .block-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--brand-dark);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .inc-list {
+    list-style: none;
+    margin-bottom: 14px;
+  }
+
+  .inc-list li {
+    position: relative;
+    padding-left: 15px;
+    font-size: 13.5px;
+    color: #334155;
+    margin-bottom: 5px;
+  }
+
+  .inc-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--brand-teal);
+    font-weight: 800;
+  }
+
+  .exc-box {
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    color: var(--danger-text);
+    margin-bottom: 14px;
+  }
+
+  .exc-box strong {
+    font-weight: 700;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .detail-btn {
+    flex: 1;
+    background: #EFF6FF;
+    color: var(--brand-primary);
+    border: 1px solid #BFDBFE;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .detail-btn:hover {
+    background: var(--brand-primary);
+    color: #FFFFFF;
+  }
+
+  .compare-check-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .compare-check-label input {
+    accent-color: var(--brand-primary);
+    width: 15px;
+    height: 15px;
+  }
+
+  /* 横向对比表视图 */
+  .table-wrap {
+    display: none;
+    margin-top: 24px;
+    background: var(--bg-card);
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 18px rgba(10, 29, 54, 0.05);
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 980px;
+  }
+
+  th {
+    background: var(--brand-dark);
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: left;
+    padding: 14px 15px;
+  }
+
+  td {
+    padding: 14px 15px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 13.5px;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td {
+    background: #FAFCFF;
+  }
+
+  tr:hover td {
+    background: #EFF6FF;
+  }
+
+  tr.featured-row td {
+    background: #FFF7E6 !important;
+    border-top: 2px solid var(--brand-amber);
+    border-bottom: 2px solid var(--brand-amber);
+  }
+  tr.featured-row td .price-focus {
+    font-size: 18px;
+    font-weight: 900;
+    color: #B45309 !important;
+  }
+  .row-featured-tag {
+    display: inline-block;
+    background: linear-gradient(90deg, #B45309, #F59E0B);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  mark {
+    background: #FEF08A;
+    color: #0A1D36;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+
+  /* 弹窗详情 */
+  .modal-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 29, 54, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+
+  .modal-box {
+    background: #FFFFFF;
+    border-radius: 16px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 86vh;
+    overflow-y: auto;
+    padding: 26px 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: #F1F5F9;
+    font-size: 18px;
+    cursor: pointer;
+    color: #475569;
+  }
+
+  .modal-section {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .modal-section h4 {
+    font-size: 14.5px;
+    color: var(--brand-dark);
+    margin-bottom: 8px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 54px 20px;
+    background: #FFFFFF;
+    border-radius: 14px;
+    border: 1px dashed var(--border-color);
+    margin-top: 24px;
+    color: var(--text-muted);
+    display: none;
+  }
+
+  .footer {
+    margin-top: 44px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 640px) {
+    .hero-recommend { font-size: 12.5px; padding: 8px 11px; gap: 6px; }
+    .hero-rec-price { font-size: 18px; }
+    .featured-tag { font-size: 11.5px; padding: 5px 10px; }
+    .hero { padding: 22px 16px 42px; }
+    .container { padding: 0 14px; }
+    .top-bar { gap: 8px; padding-bottom: 10px; margin-bottom: 14px; }
+    .brand-name { font-size: 15px; }
+    .doc-badge { font-size: 11px; padding: 3px 10px; }
+    .hero-title { font-size: 21px; line-height: 1.35; }
+    .hero-subtitle { font-size: 12.5px; line-height: 1.5; }
+    .query-panel { padding: 16px 14px; margin-top: -22px; border-radius: 14px; }
+    .search-row { flex-direction: column; gap: 12px; }
+    .search-input-wrap { width: 100%; min-width: 0; flex: none; }
+    .search-input { font-size: 16px; padding: 12px 40px 12px 14px; }
+    .view-switch { width: 100%; }
+    .view-btn { flex: 1; padding: 10px 4px; font-size: 12.5px; }
+    .filter-group {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+      gap: 7px;
+    }
+    .filter-group::-webkit-scrollbar { height: 4px; }
+    .filter-group::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    .filter-label { flex: 0 0 auto; font-size: 12.5px; }
+    .chip { flex: 0 0 auto; padding: 7px 12px; font-size: 12.5px; white-space: nowrap; }
+    .status-bar { font-size: 12.5px; gap: 6px; }
+    .cards-grid { grid-template-columns: 1fr; gap: 14px; margin-top: 18px; }
+    .prod-card { padding: 17px 16px; }
+    .prod-card.featured { padding-top: 30px; }
+    .prod-card.featured .card-price { font-size: 26px; }
+    .card-top { flex-wrap: wrap; }
+    .card-price { font-size: 19px; }
+    .card-title { font-size: 17px; }
+    .card-goal, .inc-list li { font-size: 13px; }
+    .exc-box { font-size: 12px; }
+    .card-actions { flex-wrap: wrap; }
+    .detail-btn, .compare-check-label { font-size: 12.5px; padding: 9px 10px; }
+    .modal-mask { padding: 10px; }
+    .modal-box { padding: 20px 18px; max-height: 92vh; border-radius: 12px; }
+    .modal-close { right: 14px; top: 14px; }
+    .footer { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="top-bar">
+        <div class="brand-name">沃享 ｜ 企业AI经营伙伴</div>
+        <div class="doc-badge">客户版 · 按需求快速查询</div>
+      </div>
+      <h1 class="hero-title">沃享产品与服务快速查询</h1>
+      <div class="hero-subtitle">让AI真正长在生意里 · 按业务需求、价格档位或关键词一键检索</div>
+      <div class="hero-recommend">
+        <span class="hero-rec-tag">★ 核心基础产品 · 主推</span>
+        多数企业从 <strong class="hero-rec-price">¥5,980/年</strong> AI主理人开始 —— 先把已有客户经营起来，一天不到 17 元
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 查询与筛选控制台 -->
+    <section class="query-panel">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <input type="text" id="searchInput" class="search-input" placeholder="输入关键词查询，如：短视频、小红书、老客户、朋友圈、私信、数字员工、私有化、续费...">
+          <button id="clearBtn" class="clear-btn" title="清空">×</button>
+        </div>
+        <div class="view-switch">
+          <button class="view-btn active" data-view="cards">卡片详情视图</button>
+          <button class="view-btn" data-view="table">横向对比表</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">按价格档位：</span>
+        <button class="chip tier-chip active" data-tier="all">全部档位 (7)</button>
+        <button class="chip tier-chip" data-tier="1980">¥1,980 行业工具</button>
+        <button class="chip tier-chip" data-tier="2980">¥2,980 企业工具</button>
+        <button class="chip tier-chip core-chip" data-tier="5980">★ ¥5,980/年 核心基础 · 主推</button>
+        <button class="chip tier-chip" data-tier="9980">¥9,980首年 综合经营</button>
+        <button class="chip tier-chip" data-tier="19800">¥19,800首年 连接应用</button>
+        <button class="chip tier-chip" data-tier="30000">¥30,000起 定制项目</button>
+        <button class="chip tier-chip" data-tier="private">独立报价 私有化部署</button>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">按业务场景：</span>
+        <button class="chip need-chip active" data-need="all">不限场景</button>
+        <button class="chip need-chip" data-need="video">做短视频内容</button>
+        <button class="chip need-chip" data-need="private_ops">管私域/激活老客</button>
+        <button class="chip need-chip" data-need="public_ops">公众号/小红书公域</button>
+        <button class="chip need-chip" data-need="system">接业务系统/查数据</button>
+        <button class="chip need-chip" data-need="custom">跨部门/岗位数字员工</button>
+        <button class="chip need-chip" data-need="security">数据安全/本地部署</button>
+      </div>
+
+      <div class="status-bar">
+        <div>当前匹配到 <strong id="resultCount">7</strong> 个产品方案 <span id="compareHint" style="margin-left:10px;color:#0F766E;font-weight:600;"></span></div>
+        <div>
+          <button id="onlyCompareBtn" class="reset-link" style="margin-right:14px;display:none;">仅看已勾选对比项</button>
+          <button id="resetAllBtn" class="reset-link">重置所有筛选条件</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 空状态 -->
+    <div id="emptyState" class="empty-state">
+      <p style="font-size:16px;font-weight:700;color:#334155;margin-bottom:6px;">未找到完全匹配的产品或关键词</p>
+      <p style="font-size:13.5px;">建议尝试更换关键词（如“朋友圈”“知识库”“连接器”），或点击上方“重置所有筛选条件”。</p>
+    </div>
+
+    <!-- 视图一：卡片详情列表 -->
+    <section id="cardsView" class="cards-grid"></section>
+
+    <!-- 视图二：横向对比表格 -->
+    <section id="tableView" class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:190px;">产品名称与档位</th>
+            <th style="width:130px;">价格与续费</th>
+            <th style="width:220px;">账号、知识库与人设</th>
+            <th style="width:240px;">核心包含权益</th>
+            <th style="width:210px;">交付与培训</th>
+            <th style="width:210px;">明确不包含（边界）</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
+
+    <footer class="footer">
+      沃享｜企业AI经营伙伴 · 山东沃享信息技术有限公司 ｜ 依据《沃享总部产品体系与权益清单》V1.3（各档产品含年度基础Token额度，超出部分按实际用量另行计费）。本服务不走平台官方开放接口，不保证账号不被平台限制，购买前请阅读《产品额度与边界告知书》。
+    </footer>
+  </main>
+
+  <!-- 完整权益与边界详情弹窗 -->
+  <div id="detailModal" class="modal-mask">
+    <div class="modal-box">
+      <button id="closeModalBtn" class="modal-close" title="关闭">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+<script>
+const PRODUCTS = [
+  {
+    id: "1980",
+    tierName: "行业工具",
+    isTeal: false,
+    name: "AI短视频创作助手·行业标准版",
+    subtitle: "",
+    price: "¥1,980",
+    priceNote: "标准工具一次性计费",
+    needs: ["video"],
+    goal: "解决“不知道怎么做行业短视频”，让行业从业者借助AI完成日常短视频创作。",
+    accountKnowledge: "行业基础知识、产品特点、常见业务场景；10条行业示范脚本及参考案例。",
+    highlights: [
+      "7项标准化AI创作能力（标准Skill配置）",
+      "行业热门选题、内容方向与选题建议",
+      "短视频口播稿、产品介绍、场景化文案",
+      "爆款结构分析、文案改写、标题/开场钩子/结尾引导",
+      "5类行业短视频创作模板与10条示范脚本"
+    ],
+    delivery: "标准Skill安装配置与标准培训（集中培训、操作文档或录制讲解，次数与形式以订单约定为准），含标准产品使用指导。",
+    excludes: "企业专属知识库、品牌深度定制、真人拍摄、人工剪辑、代运营；一对一长期陪跑、上门驻场、行业定制课程；超出基础额度（600万文本，买断总额度、不设年度清零）的消耗另计。",
+    fullModules: [
+      ["行业知识", "行业基础知识、产品特点、常见业务场景"],
+      ["选题策划", "行业热门选题、内容方向、选题建议"],
+      ["脚本创作", "短视频口播稿、产品介绍、场景化文案"],
+      ["内容改写", "爆款结构分析、文案改写、内容优化"],
+      ["视频策划", "视频标题、开场钩子、结尾引导"],
+      ["创作模板", "行业短视频创作模板"],
+      ["示范内容", "行业示范脚本及参考案例"],
+      ["使用支持", "标准Skill安装配置、标准培训（含）"]
+    ]
+  },
+  {
+    id: "2980",
+    tierName: "企业工具",
+    isTeal: false,
+    name: "AI短视频创作助手·企业增强版",
+    subtitle: "",
+    price: "¥2,980",
+    priceNote: "含¥1,980全部权益，不重复计费",
+    needs: ["video"],
+    goal: "解决“我们企业自己的产品和品牌应该怎么做视频”，按企业自身特点创作内容。",
+    accountKnowledge: "含1,980全部基础；企业介绍、产品资料、服务项目等基础资料配置；品牌定位与表达风格。",
+    highlights: [
+      "完整包含 ¥1,980 行业标准版全部权益",
+      "企业产品介绍、服务卖点与差异化优势提炼",
+      "企业专属短视频脚本创作规则与专属内容模板",
+      "企业宣传、产品介绍、客户案例、活动推广四大场景创作",
+      "含企业实际内容测试与优化"
+    ],
+    delivery: "含1,980标准交付与培训，增补企业资料配置、专属创作规则使用培训及企业实际内容测试优化。",
+    excludes: "真人拍摄、视频剪辑、账号代运营、无限量视频生成额度、大规模定制开发；一对一长期陪跑与上门驻场；超出基础额度（1,200万文本，买断总额度、不设年度清零）的消耗另计。",
+    fullModules: [
+      ["行业创作能力", "包含1,980元版本全部权益"],
+      ["企业资料", "企业介绍、产品资料、服务项目等基础资料配置"],
+      ["品牌表达", "企业品牌定位、品牌表达方式、内容风格"],
+      ["产品创作", "企业产品介绍、服务卖点、差异化优势"],
+      ["企业脚本", "企业专属短视频脚本创作规则"],
+      ["内容模板", "企业专属内容模板和行业模板调整"],
+      ["场景创作", "企业宣传、产品介绍、客户案例、活动推广等"],
+      ["使用支持", "企业内容测试、优化和标准培训（含）"]
+    ]
+  },
+  {
+    id: "5980",
+    tierName: "基础经营",
+    isTeal: false,
+    name: "AI主理人年度版",
+    subtitle: "企业私域客户经营助手",
+    price: "¥5,980/年",
+    priceNote: "1个AI主理人年度使用权",
+    needs: ["private_ops"],
+    goal: "做好日常客户经营与私域运营，让老板和销售把已有客户资源管得更有章法。",
+    accountKnowledge: "1个AI主理人年度使用权；标准经营知识与通用技能；企业及经营者人设梳理。",
+    highlights: [
+      "微信客户资源分析、客户关系梳理（基于授权资料）",
+      "客户分层、客户价值识别、潜在客户判断",
+      "客户沟通策略、跟进建议与维护提醒",
+      "沉睡客户识别、激活策略与唤醒话术",
+      "销售需求分析、沟通话术、成交辅助及朋友圈日常运营文案"
+    ],
+    delivery: "1个AI主理人账号年度使用权、标准经营能力与私域标准技能配置、基础使用培训及产品更新。",
+    excludes: "企业专属知识库深度整理、专属技能开发、公域短视频专属创作体系、公众号/小红书运营配置、MCP及系统连接器；未经授权的个人微信自动读取/自动群发；超出基础额度（2,400万文本+60张图片/年）的消耗另计。",
+    fullModules: [
+      ["AI经营主理人", "1个AI主理人年度使用权，日常经营问答、经营辅助"],
+      ["企业人设", "企业及经营者人设梳理、对外表达建议"],
+      ["微信人脉分析", "微信客户资源分析、客户关系梳理"],
+      ["客户分类", "客户分层、客户价值识别、潜在客户判断"],
+      ["客户经营", "客户沟通策略、跟进建议、维护提醒"],
+      ["沉睡客户激活", "沉睡客户识别、激活策略、唤醒话术"],
+      ["销售辅助", "客户需求分析、销售沟通话术、成交辅助"],
+      ["朋友圈运营", "朋友圈内容策划、日常文案、内容优化"],
+      ["经营内容", "产品介绍、活动文案、客户沟通内容生成"],
+      ["企业知识", "使用标准经营知识与通用技能"],
+      ["培训支持", "产品使用指导和基础操作培训"]
+    ]
+  },
+  {
+    id: "9980",
+    tierName: "综合经营",
+    isTeal: false,
+    name: "企业专属AI经营方案",
+    subtitle: "私域经营 ＋ 公域获客 ＋ 企业专属配置",
+    price: "¥9,980首年",
+    priceNote: "含¥5,980主理人+¥4,000配置；次年¥5,980/年",
+    needs: ["video", "private_ops", "public_ops"],
+    goal: "既管好存量私域客户，又打通短视频、公众号、小红书公域内容持续拓客。",
+    accountKnowledge: "含5,980年度主理人使用权；企业专属知识库（介绍、产品、服务、业务规则整理配置）；专属经营技能与人设配置。",
+    highlights: [
+      "完整包含 ¥5,980 私域客户经营全部能力",
+      "企业专属知识库整理配置与专属经营技能",
+      "企业产品宣传、热点结合及专属短视频脚本创作优化",
+      "公众号选题、文章大纲与文章创作",
+      "小红书笔记选题、标题、种草文案及跨平台内容分发策划"
+    ],
+    delivery: "1个企业专属AI主理人、企业资料与知识库配置、专属经营及短视频技能配置、典型业务场景测试优化、管理人员及使用人员综合培训。",
+    excludes: "人工拍摄、剪辑、账号代运营、广告投放和保证获客数量（本方案提供公域策划与AI创作能力，非人工代运营）；超出首年基础额度（5,000万文本+240张图片+3条视频试用/首年）的消耗及视频成片另计；次年续费按5,980档口径（2,400万文本+60张图片）执行。",
+    fullModules: [
+      ["AI主理人", "包含5,980元年度主理人使用权"],
+      ["企业专属知识库", "企业介绍、产品、服务、业务规则等资料整理与配置"],
+      ["企业专属技能", "根据企业业务配置专属经营技能"],
+      ["企业人设", "企业品牌、经营者人设及对外表达配置"],
+      ["私域客户经营", "微信人脉分析、客户分层、沉睡客户激活、销售跟进与成交辅助、朋友圈运营"],
+      ["短视频与公域选题", "短视频选题、热点结合、企业专属短视频脚本创作及优化"],
+      ["公众号与小红书", "公众号选题/大纲/文章创作；小红书笔记选题/标题/种草文案；跨平台内容分发策划"],
+      ["使用培训与测试", "典型业务场景测试和优化；私域经营和公域内容创作综合使用培训"]
+    ]
+  },
+  {
+    id: "19800",
+    tierName: "连接应用",
+    isTeal: false,
+    name: "企业AI业务连接方案",
+    subtitle: "连接企业已有系统、业务数据与标准工作流程",
+    price: "¥19,800首年",
+    priceNote: "含1个专属主理人及标准连接能力",
+    needs: ["system"],
+    goal: "打破AI与业务数据的隔阂，让AI经授权调用系统数据并进入2—3个标准业务场景。",
+    accountKnowledge: "1个企业专属AI主理人首年使用权；企业知识库整理、配置与优化；5—8项标准技能配置。",
+    highlights: [
+      "最多2个标准MCP连接器或系统连接器（以成熟能力或标准接口为前提）",
+      "经企业授权调用相关业务系统数据",
+      "客户资料查询与客户信息分析",
+      "标准业务数据查询与分析，生成分析、建议和处理结果",
+      "配置2—3个实际业务应用场景并完成联调测试"
+    ],
+    delivery: "FDE（前线部署工程师）负责连接器部署、技能配置、场景联调和测试；管理人员及相关岗位培训；标准功能测试与项目验收。",
+    excludes: "无标准接口的系统定制开发、复杂跨系统数据映射、复杂业务权限设计、大规模数据治理、多部门复杂流程重构、复杂自动写入与高风险自动执行、私有化部署；超出基础额度（1亿文本+600张图片+5条视频试用/首年）的消耗另计。",
+    fullModules: [
+      ["企业专属主理人", "1个企业专属AI主理人首年使用权"],
+      ["企业知识库", "企业知识整理、配置与优化"],
+      ["标准技能配置", "5—8项标准技能配置"],
+      ["系统连接", "最多2个标准MCP连接器或系统连接器，以成熟连接能力或标准接口为前提"],
+      ["数据调用与应用", "经企业授权调用业务系统数据；客户资料与标准业务数据查询分析"],
+      ["标准业务场景", "配置2—3个实际业务应用场景，基于业务数据生成分析、建议和处理结果"],
+      ["联调培训与验收", "连接器部署、技能配置、场景联调和测试；管理人员及岗位培训；标准功能测试与验收"]
+    ]
+  },
+  {
+    id: "30000",
+    tierName: "定制项目",
+    isTeal: false,
+    name: "企业AI定制项目",
+    subtitle: "针对企业实际业务问题进行专项设计与实施",
+    price: "¥30,000起",
+    priceNote: "基础3-4万｜部门5-8万｜综合10-20万｜大型20万+",
+    needs: ["system", "custom"],
+    goal: "解决复杂业务流程问题，打造权责清晰的岗位级数字员工与跨部门流程自动化。",
+    accountKnowledge: "企业知识体系、业务规则与专业知识整理；企业专属业务技能与执行规则开发。",
+    highlights: [
+      "企业业务现状诊断、岗位职责与业务流程协作梳理",
+      "岗位级数字员工设计（明确岗位、任务、规则与权限，不按数量堆套餐）",
+      "跨岗位、跨部门业务流程自动化设计与实施",
+      "企业已有系统集成（连接、数据映射、权限适配）",
+      "按复杂度分梯度报价（3—4万 / 5—8万 / 10—20万 / 20万+）"
+    ],
+    delivery: "按约定建设范围与验收标准实施，包含业务测试、运行调整、效果验证、培训、交付验收及项目陪跑。",
+    excludes: "项目内已包含的配置、技能和数字员工不再作为独立产品重复收费；超出原约定范围的新增需求、超出项目约定额度的Token消耗及独立私有化部署按规则另行核算。",
+    fullModules: [
+      ["企业诊断与流程", "企业业务现状、经营问题诊断；岗位职责、业务流程、协作关系梳理"],
+      ["知识建设", "企业知识体系、业务规则、专业知识整理"],
+      ["数字员工", "针对具体岗位设计AI任务执行角色（客服/销售/内容/运营等岗位，明确规则与权限）"],
+      ["技能与自动化", "企业专属业务技能和执行规则开发；跨岗位、跨部门业务流程自动化"],
+      ["系统集成与实施", "企业已有系统连接、数据映射、权限适配；按实际业务配置应用场景"],
+      ["测试验收与陪跑", "业务测试、运行调整、效果验证；培训、交付、验收和项目陪跑"]
+    ]
+  },
+  {
+    id: "private",
+    tierName: "技术服务",
+    isTeal: true,
+    name: "企业AI私有化部署",
+    subtitle: "独立技术产品线 · 可按需独立采购",
+    price: "独立报价",
+    priceNote: "¥3万—5万｜¥4万—8万｜¥8万—15万起｜¥15万+",
+    needs: ["security"],
+    goal: "满足企业数据主权、运行环境隔离及本地化部署安全要求，不强制捆绑10万以上大项目。",
+    accountKnowledge: "支持应用部署至自有服务器、独立环境数据隔离，或完整本地知识库与本地模型推理。",
+    highlights: [
+      "应用私有化部署（¥30,000—50,000）：将AI应用部署到企业自有服务器",
+      "专属环境部署（¥40,000—80,000）：独立运行环境和数据隔离",
+      "完整本地私有化部署（¥80,000—150,000起）：应用、知识库、数据及本地模型推理",
+      "复杂企业级私有化（¥150,000以上）：满足复杂安全、系统和部署需求",
+      "标准产品或定制项目客户均可按需独立采购"
+    ],
+    delivery: "按部署环境、资源和实施成本单独评估并实施交付。",
+    excludes: "硬件、第三方软件、模型授权和后续运维另行核算；应用私有化不等于模型也完全本地化，须在合同中明确写明。",
+    fullModules: [
+      ["应用私有化部署", "¥30,000—50,000：将AI应用部署到企业自有服务器"],
+      ["专属环境部署", "¥40,000—80,000：独立运行环境和数据隔离"],
+      ["完整本地私有化", "¥80,000—150,000起：应用、知识库、数据及本地模型推理"],
+      ["复杂企业级私有化", "¥150,000以上：复杂安全、系统和部署需求"],
+      ["核算边界提示", "硬件、第三方软件、模型授权和后续运维另行核算；应用私有化不等于模型完全本地化"]
+    ]
+  }
+];
+
+let state = {
+  keyword: "",
+  tier: "all",
+  need: "all",
+  view: "cards",
+  selectedIds: new Set(),
+  onlyCompare: false
+};
+
+const searchInput = document.getElementById("searchInput");
+const clearBtn = document.getElementById("clearBtn");
+const cardsView = document.getElementById("cardsView");
+const tableView = document.getElementById("tableView");
+const tableBody = document.getElementById("tableBody");
+const emptyState = document.getElementById("emptyState");
+const resultCount = document.getElementById("resultCount");
+const compareHint = document.getElementById("compareHint");
+const onlyCompareBtn = document.getElementById("onlyCompareBtn");
+const detailModal = document.getElementById("detailModal");
+const modalContent = document.getElementById("modalContent");
+
+function highlightText(text, kw) {
+  if (!kw) return text;
+  const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return text.replace(new RegExp(`(${escaped})`, "gi"), "<mark>$1</mark>");
+}
+
+function getFilteredProducts() {
+  const kw = state.keyword.trim().toLowerCase();
+  const list = PRODUCTS.filter(p => {
+    if (state.onlyCompare && !state.selectedIds.has(p.id)) return false;
+    if (state.tier !== "all" && p.id !== state.tier) return false;
+    if (state.need !== "all" && !p.needs.includes(state.need)) return false;
+    if (kw) {
+      const blob = [
+        p.tierName, p.name, p.subtitle, p.price, p.priceNote,
+        p.goal, p.accountKnowledge, p.highlights.join(" "),
+        p.delivery, p.excludes, p.fullModules.map(m => m.join(" ")).join(" ")
+      ].join(" ").toLowerCase();
+      return blob.includes(kw);
+    }
+    return true;
+  });
+  // 无筛选时把核心基础产品 5,980 置顶
+  if (state.tier === "all" && state.need === "all" && !kw) {
+    list.sort((a, b) => (a.id === "5980" ? -1 : b.id === "5980" ? 1 : 0));
+  }
+  return list;
+}
+
+function render() {
+  const list = getFilteredProducts();
+  const kw = state.keyword.trim();
+
+  resultCount.textContent = list.length;
+  clearBtn.style.display = kw ? "flex" : "none";
+
+  if (state.selectedIds.size > 0) {
+    compareHint.textContent = `（已勾选 ${state.selectedIds.size} 项对比）`;
+    onlyCompareBtn.style.display = "inline";
+    onlyCompareBtn.textContent = state.onlyCompare ? "显示全部匹配项" : `仅看已勾选 (${state.selectedIds.size})`;
+  } else {
+    compareHint.textContent = "";
+    onlyCompareBtn.style.display = "none";
+    state.onlyCompare = false;
+  }
+
+  if (list.length === 0) {
+    emptyState.style.display = "block";
+    cardsView.style.display = "none";
+    tableView.style.display = "none";
+    return;
+  }
+
+  emptyState.style.display = "none";
+
+  if (state.view === "cards") {
+    cardsView.style.display = "grid";
+    tableView.style.display = "none";
+    cardsView.innerHTML = list.map(p => `
+      <article class="prod-card${p.id === "5980" ? " featured" : ""}">
+        <div>
+          ${p.id === "5980" ? '<div class="featured-tag">★ 主推 · 核心基础产品　多数企业从这里开始</div>' : ""}
+          <div class="card-top">
+            <span class="tier-badge ${p.isTeal ? "teal" : ""}">${highlightText(p.tierName, kw)}</span>
+            <div class="card-price" style="${p.isTeal ? "color:#0F766E;" : ""}">
+              ${highlightText(p.price, kw)}
+              <small>${highlightText(p.priceNote, kw)}</small>
+            </div>
+          </div>
+          <h3 class="card-title">${highlightText(p.name, kw)}</h3>
+          ${p.subtitle ? `<div class="card-sub">${highlightText(p.subtitle, kw)}</div>` : ""}
+          <div class="card-goal">${highlightText(p.goal, kw)}</div>
+
+          <div class="block-label">核心包含权益</div>
+          <ul class="inc-list">
+            ${p.highlights.map(item => `<li>${highlightText(item, kw)}</li>`).join("")}
+          </ul>
+
+          <div class="exc-box">
+            <strong>明确不包含 / 边界：</strong>${highlightText(p.excludes, kw)}
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button class="detail-btn" onclick="openModal('${p.id}')">查看完整模块与交付标准</button>
+          <label class="compare-check-label">
+            <input type="checkbox" ${state.selectedIds.has(p.id) ? "checked" : ""} onchange="toggleCompare('${p.id}')">
+            加入对比
+          </label>
+        </div>
+      </article>
+    `).join("");
+  } else {
+    cardsView.style.display = "none";
+    tableView.style.display = "block";
+    tableBody.innerHTML = list.map(p => `
+      <tr class="${p.id === "5980" ? "featured-row" : ""}">
+        <td>
+          ${p.id === "5980" ? '<div class="row-featured-tag">★ 核心基础 · 主推</div>' : ""}
+          <span class="tier-badge ${p.isTeal ? "teal" : ""}" style="margin-bottom:6px;">${highlightText(p.tierName, kw)}</span>
+          <div style="font-weight:800;color:#0A1D36;font-size:14.5px;">${highlightText(p.name, kw)}</div>
+          ${p.subtitle ? `<div style="font-size:12px;color:#0F766E;font-weight:600;margin-top:3px;">${highlightText(p.subtitle, kw)}</div>` : ""}
+        </td>
+        <td>
+          <div class="${p.id === "5980" ? "price-focus" : ""}" style="font-weight:800;color:${p.isTeal ? "#0F766E" : "#D97706"};font-size:15px;">${highlightText(p.price, kw)}</div>
+          <div style="font-size:12px;color:#64748B;margin-top:3px;">${highlightText(p.priceNote, kw)}</div>
+        </td>
+        <td>${highlightText(p.accountKnowledge, kw)}</td>
+        <td>
+          <ul class="inc-list" style="margin-bottom:0;">
+            ${p.highlights.map(item => `<li>${highlightText(item, kw)}</li>`).join("")}
+          </ul>
+        </td>
+        <td>${highlightText(p.delivery, kw)}</td>
+        <td style="color:#991B1B;background:#FFFBFB;">${highlightText(p.excludes, kw)}</td>
+      </tr>
+    `).join("");
+  }
+}
+
+function toggleCompare(id) {
+  if (state.selectedIds.has(id)) {
+    state.selectedIds.delete(id);
+  } else {
+    state.selectedIds.add(id);
+  }
+  render();
+}
+
+function openModal(id) {
+  const p = PRODUCTS.find(item => item.id === id);
+  if (!p) return;
+  modalContent.innerHTML = `
+    ${p.id === "5980" ? '<div class="featured-tag" style="margin-bottom:8px;">★ 核心基础产品 · 多数企业从这里开始</div>' : ""}
+    <span class="tier-badge ${p.isTeal ? "teal" : ""}">${p.tierName}</span>
+    <h2 style="font-size:22px;color:#0A1D36;margin-top:8px;">${p.name}</h2>
+    ${p.subtitle ? `<div style="font-size:13.5px;color:#0F766E;font-weight:700;margin-top:3px;">${p.subtitle}</div>` : ""}
+    <div style="font-size:20px;font-weight:800;color:${p.isTeal ? "#0F766E" : "#D97706"};margin-top:8px;">
+      ${p.price} <span style="font-size:13px;font-weight:500;color:#64748B;">（${p.priceNote}）</span>
+    </div>
+
+    <div class="modal-section">
+      <h4>产品定位与解决的问题</h4>
+      <p style="font-size:14px;color:#334155;">${p.goal}</p>
+    </div>
+
+    <div class="modal-section">
+      <h4>完整包含模块清单</h4>
+      <table style="min-width:100%;margin-top:6px;">
+        <thead>
+          <tr>
+            <th style="width:150px;padding:10px 12px;">模块</th>
+            <th style="padding:10px 12px;">具体内容与权益</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${p.fullModules.map(m => `
+            <tr>
+              <td style="padding:10px 12px;font-weight:700;color:#0A1D36;">${m[0]}</td>
+              <td style="padding:10px 12px;color:#334155;">${m[1]}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="modal-section">
+      <h4>交付与培训标准</h4>
+      <p style="font-size:13.5px;color:#334155;">${p.delivery}</p>
+    </div>
+
+    <div class="modal-section">
+      <h4 style="color:#991B1B;">明确不包含与统一边界</h4>
+      <p style="font-size:13.5px;color:#991B1B;background:#FEF2F2;padding:10px 12px;border-radius:8px;border:1px solid #FECACA;">
+        ${p.excludes}（注：各档产品含基础额度，1,980/2,980为买断一次性总额度、其余档按授权年度计算；超出基础额度部分按实际用量另行计费，不设无限量。）
+      </p>
+    </div>
+  `;
+  detailModal.style.display = "flex";
+}
+
+searchInput.addEventListener("input", e => {
+  state.keyword = e.target.value;
+  render();
+});
+
+clearBtn.addEventListener("click", () => {
+  state.keyword = "";
+  searchInput.value = "";
+  render();
+});
+
+document.querySelectorAll(".tier-chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tier-chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.tier = btn.dataset.tier;
+    render();
+  });
+});
+
+document.querySelectorAll(".need-chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".need-chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.need = btn.dataset.need;
+    render();
+  });
+});
+
+document.querySelectorAll(".view-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".view-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.view = btn.dataset.view;
+    render();
+  });
+});
+
+onlyCompareBtn.addEventListener("click", () => {
+  state.onlyCompare = !state.onlyCompare;
+  render();
+});
+
+document.getElementById("resetAllBtn").addEventListener("click", () => {
+  state.keyword = "";
+  state.tier = "all";
+  state.need = "all";
+  state.onlyCompare = false;
+  searchInput.value = "";
+  document.querySelectorAll(".tier-chip").forEach(b => b.classList.toggle("active", b.dataset.tier === "all"));
+  document.querySelectorAll(".need-chip").forEach(b => b.classList.toggle("active", b.dataset.need === "all"));
+  render();
+});
+
+document.getElementById("closeModalBtn").addEventListener("click", () => {
+  detailModal.style.display = "none";
+});
+
+detailModal.addEventListener("click", e => {
+  if (e.target === detailModal) detailModal.style.display = "none";
+});
+
+render();
+</script>
+</body>
+</html>
